@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>BERNEX EASY BUY STORE — Phone order &amp; registration</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #18251f;
+        --muted: #68746d;
+        --line: #dce4dd;
+        --paper: #fff;
+        --canvas: #f5f7f4;
+        --green: #196b49;
+        --green-dark: #12553a;
+        --mint: #e8f3ec;
+        --orange: #e97645;
+        --shadow: 0 20px 60px rgb(31 54 40 / 8%);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 80% 0%, rgb(221 239 224 / 72%), transparent 35rem),
+          var(--canvas);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      button, input, select { font: inherit; }
+      button, a, input, select { -webkit-tap-highlight-color: transparent; }
+
+      .topbar {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1160px;
+        margin: auto;
+        padding: 0 28px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-size: 1.2rem;
+        font-weight: 850;
+        letter-spacing: -.06em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 11px;
+        background: var(--green);
+        color: white;
+        font-size: 1rem;
+        letter-spacing: -.08em;
+      }
+
+      .top-note {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: .82rem;
+        font-weight: 600;
+      }
+
+      .top-note span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #55a879;
+        box-shadow: 0 0 0 4px #55a8791d;
+      }
+
+      main {
+        max-width: 1160px;
+        margin: 24px auto 72px;
+        padding: 0 28px;
+      }
+
+      .intro { margin-bottom: 28px; }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--green);
+        font-size: .73rem;
+        font-weight: 800;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3.25rem);
+        letter-spacing: -.065em;
+        line-height: 1.06;
+      }
+
+      .intro-copy {
+        max-width: 600px;
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        align-items: start;
+        gap: 24px;
+      }
+
+      form {
+        display: grid;
+        gap: 18px;
+        min-width: 0;
+      }
+
+      .card, .summary-card {
+        border: 1px solid rgb(220 228 221 / 85%);
+        border-radius: 18px;
+        background: var(--paper);
+        box-shadow: var(--shadow);
+      }
+
+      .card { padding: 24px; }
+
+      .section-heading {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        margin-bottom: 22px;
+      }
+
+      .step {
+        display: grid;
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--mint);
+        color: var(--green);
+        font-size: .8rem;
+        font-weight: 800;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 1.05rem;
+        letter-spacing: -.025em;
+      }
+
+      .section-heading p {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: .84rem;
+      }
+
+      .fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px 14px;
+      }
+
+      .field { min-width: 0; }
+      .field.full { grid-column: 1 / -1; }
+
+      label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: .8rem;
+        font-weight: 700;
+      }
+
+      .optional {
+        color: #879189;
+        font-size: .73rem;
+        font-weight: 500;
+      }
+
+      input, select {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        outline: none;
+        background-color: white;
+        color: var(--ink);
+        transition: border-color .15s, box-shadow .15s;
+      }
+
+      input::placeholder { color: #a2aba4; }
+      input:focus, select:focus {
+        border-color: #4d9a70;
+        box-shadow: 0 0 0 3px rgb(77 154 112 / 15%);
+      }
+
+      .choice-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .choice {
+        position: relative;
+        cursor: pointer;
+      }
+
+      .choice input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+
+      .choice-box {
+        display: flex;
+        min-height: 68px;
+        flex-direction: column;
+        justify-content: center;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+        transition: .15s ease;
+      }
+
+      .choice-title { font-size: .84rem; font-weight: 750; }
+      .choice-detail { color: var(--muted); font-size: .73rem; }
+      .choice input:checked + .choice-box {
+        border-color: var(--green);
+        background: #f2f8f4;
+        box-shadow: inset 0 0 0 1px var(--green);
+      }
+      .choice input:focus-visible + .choice-box {
+        outline: 3px solid rgb(77 154 112 / 30%);
+        outline-offset: 2px;
+      }
+
+      .check-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: var(--muted);
+        font-size: .8rem;
+      }
+
+      .check-row input {
+        width: 17px;
+        min-height: 17px;
+        height: 17px;
+        flex: 0 0 17px;
+        margin: 2px 0 0;
+        accent-color: var(--green);
+      }
+
+      .check-row label {
+        margin: 0;
+        font-weight: 500;
+      }
+
+      .summary-card {
+        position: sticky;
+        top: 20px;
+        overflow: hidden;
+      }
+
+      .summary-top {
+        padding: 22px 22px 18px;
+        background: var(--mint);
+      }
+
+      .summary-label {
+        margin: 0 0 5px;
+        color: var(--green);
+        font-size: .7rem;
+        font-weight: 800;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+
+      .summary-top h2 { font-size: 1.12rem; }
+      .summary-top p:last-child {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: .8rem;
+      }
+
+      .summary-content { padding: 20px 22px 22px; }
+      .product-preview {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .phone-icon {
+        display: grid;
+        width: 48px;
+        height: 58px;
+        flex: 0 0 48px;
+        place-items: center;
+        border: 2px solid #4b6757;
+        border-radius: 9px;
+        background: linear-gradient(145deg, #eff4ef, #d9e6dc);
+        color: var(--green);
+        font-size: 1.25rem;
+      }
+
+      .product-name { margin: 0; font-size: .88rem; font-weight: 750; }
+      .product-detail { margin: 2px 0 0; color: var(--muted); font-size: .74rem; }
+      .summary-lines { display: grid; gap: 12px; padding: 17px 0; }
+      .summary-line { display: flex; justify-content: space-between; gap: 14px; font-size: .81rem; }
+      .summary-line span:first-child { color: var(--muted); }
+      .summary-line span:last-child { font-weight: 650; text-align: right; }
+
+      .total {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+      }
+
+      .total span:first-child { font-size: .85rem; font-weight: 750; }
+      .total-amount { font-size: 1.35rem; font-weight: 850; letter-spacing: -.04em; }
+      .tax-note { margin: 6px 0 18px; color: var(--muted); font-size: .7rem; text-align: right; }
+      .calculator {
+        display: grid;
+        gap: 12px;
+        margin: 17px 0;
+        padding: 15px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: #fbfcfb;
+      }
+      .calculator-heading { margin: 0; font-size: .84rem; font-weight: 800; }
+      .calculator-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .calculator-controls label { margin-bottom: 5px; font-size: .72rem; }
+      .calculator-controls select { min-height: 40px; padding: 8px; font-size: .77rem; }
+      .calculation-line { display: flex; justify-content: space-between; gap: 10px; font-size: .78rem; }
+      .calculation-line span:first-child { color: var(--muted); }
+      .calculation-line span:last-child { font-weight: 700; text-align: right; }
+      .calculation-line.monthly { padding-top: 10px; border-top: 1px solid var(--line); }
+      .calculation-line.monthly span:last-child { color: var(--green); font-size: .9rem; }
+
+      .submit-button {
+        width: 100%;
+        min-height: 50px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--green);
+        color: white;
+        cursor: pointer;
+        font-size: .9rem;
+        font-weight: 750;
+        transition: background .15s, transform .15s;
+      }
+
+      .submit-button:hover { background: var(--green-dark); }
+      .submit-button:active { transform: translateY(1px); }
+      .submit-button:focus-visible { outline: 3px solid #8ac4a1; outline-offset: 3px; }
+      .export-button {
+        width: 100%;
+        min-height: 46px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+        color: var(--green-dark);
+        cursor: pointer;
+        font-size: .82rem;
+        font-weight: 750;
+      }
+      .export-button:hover { border-color: var(--green); background: #f6faf7; }
+      .export-button:focus-visible { outline: 3px solid #8ac4a1; outline-offset: 3px; }
+      .action-buttons { display: grid; gap: 9px; }
+      .secure-note { margin: 11px 0 0; color: var(--muted); font-size: .7rem; text-align: center; }
+
+      .notice {
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: 9px;
+        background: #fff7ed;
+        color: #74522f;
+        font-size: .73rem;
+        line-height: 1.45;
+      }
+
+      .result {
+        margin: 0 0 18px;
+        padding: 14px;
+        border: 1px solid #b9dbc5;
+        border-radius: 10px;
+        background: #f0f8f2;
+        color: var(--green-dark);
+        font-size: .83rem;
+      }
+
+      .result strong { display: block; margin-bottom: 3px; }
+      [hidden] { display: none !important; }
+
+      footer {
+        padding: 0 28px 32px;
+        color: #879189;
+        font-size: .72rem;
+        text-align: center;
+      }
+
+      @media (max-width: 820px) {
+        main { margin-top: 16px; }
+        .layout { grid-template-columns: minmax(0, 1fr) 285px; gap: 16px; }
+        .card { padding: 20px; }
+        .summary-top, .summary-content { padding-right: 18px; padding-left: 18px; }
+      }
+
+      @media (max-width: 680px) {
+        .topbar { height: 64px; padding: 0 18px; }
+        .top-note { font-size: .72rem; }
+        main { margin: 18px auto 40px; padding: 0 16px; }
+        .layout { grid-template-columns: 1fr; }
+        .summary-card { position: static; grid-row: 1; }
+        .summary-content { padding-bottom: 18px; }
+        .intro { margin-bottom: 21px; }
+        .intro-copy { font-size: .91rem; }
+        .card { padding: 18px; border-radius: 15px; }
+        .choice-grid { grid-template-columns: 1fr; }
+        .choice-box { min-height: 58px; }
+      }
+
+      @media (max-width: 420px) {
+        .fields { grid-template-columns: 1fr; gap: 14px; }
+        .field.full { grid-column: auto; }
+        .top-note { gap: 6px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="BERNEX EASY BUY STORE home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>BERNEX <span style="color: var(--green)">EASY BUY STORE</span></span>
+      </a>
+      <div class="top-note"><span aria-hidden="true"></span> Easy, secure ordering</div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">BERNEX EASY BUY STORE</p>
+        <h1 id="page-title">Phone order &amp; registration</h1>
+        <p class="intro-copy">Tell us a little about yourself, choose your phone, and review your order. It only takes a few minutes.</p>
+      </section>
+
+      <div class="layout">
+        <form id="order-form">
+          <section class="card" aria-labelledby="customer-heading">
+            <div class="section-heading">
+              <span class="step" aria-hidden="true">01</span>
+              <div>
+                <h2 id="customer-heading">Your details</h2>
+                <p>Register as a customer and tell us where to reach you.</p>
+              </div>
+            </div>
+            <div class="fields">
+              <div class="field">
+                <label for="first-name">First name</label>
+                <input id="first-name" name="firstName" autocomplete="given-name" placeholder="e.g. Alex" required>
+              </div>
+              <div class="field">
+                <label for="last-name">Last name</label>
+                <input id="last-name" name="lastName" autocomplete="family-name" placeholder="e.g. Morgan" required>
+              </div>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="alex@example.com" required>
+              </div>
+              <div class="field">
+                <label for="phone">Mobile number</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 000-0000" required>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="delivery-heading">
+            <div class="section-heading">
+              <span class="step" aria-hidden="true">02</span>
+              <div>
+                <h2 id="delivery-heading">Delivery address</h2>
+                <p>Where should we send your new phone?</p>
+              </div>
+            </div>
+            <div class="fields">
+              <div class="field full">
+                <label for="address">Street address</label>
+                <input id="address" name="address" autocomplete="street-address" placeholder="House number and street" required>
+              </div>
+              <div class="field">
+                <label for="city">City</label>
+                <input id="city" name="city" autocomplete="address-level2" required>
+              </div>
+              <div class="field">
+                <label for="region">State / region</label>
+                <input id="region" name="region" autocomplete="address-level1" required>
+              </div>
+              <div class="field">
+                <label for="postal">Postal code</label>
+                <input id="postal" name="postalCode" autocomplete="postal-code" required>
+              </div>
+              <div class="field">
+                <label for="country">Country</label>
+                <select id="country" name="country" autocomplete="country-name" required>
+                  <option value="">Select country</option>
+                  <option>United States</option>
+                  <option>Canada</option>
+                  <option>United Kingdom</option>
+                  <option>Australia</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="phone-heading">
+            <div class="section-heading">
+              <span class="step" aria-hidden="true">03</span>
+              <div>
+                <h2 id="phone-heading">Choose your phone</h2>
+                <p>Pick a model and personalize your order. Prices are indicative; confirm with the store.</p>
+              </div>
+            </div>
+            <div class="fields">
+              <div class="field">
+                <label for="model">Phone model</label>
+                <select id="model" name="model" required>
+                  <option value="EASy One" data-price="450000">EASy One — ₦450,000</option>
+                  <option value="EASy One Pro" data-price="750000">EASy One Pro — ₦750,000</option>
+                  <option value="EASy Fold" data-price="1200000">EASy Fold — ₦1,200,000</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="storage">Storage</label>
+                <select id="storage" name="storage">
+                  <option value="128 GB" data-price="0">128 GB</option>
+                  <option value="256 GB" data-price="70000">256 GB (+₦70,000)</option>
+                  <option value="512 GB" data-price="160000">512 GB (+₦160,000)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="color">Color</label>
+                <select id="color" name="color">
+                  <option>Midnight</option>
+                  <option>Cloud white</option>
+                  <option>Forest green</option>
+                  <option>Coral</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="quantity">Quantity</label>
+                <select id="quantity" name="quantity">
+                  <option value="1">1 phone</option>
+                  <option value="2">2 phones</option>
+                  <option value="3">3 phones</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="payment-heading">
+            <div class="section-heading">
+              <span class="step" aria-hidden="true">04</span>
+              <div>
+                <h2 id="payment-heading">How would you like to pay?</h2>
+                <p>Choose a preference. Payment details aren't collected here.</p>
+              </div>
+            </div>
+            <div class="choice-grid">
+              <label class="choice">
+                <input type="radio" name="payment" value="Card" checked>
+                <span class="choice-box"><span class="choice-title">Credit / debit card</span><span class="choice-detail">Confirm payment with the store</span></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="payment" value="Installments">
+                <span class="choice-box"><span class="choice-title">Monthly installments</span><span class="choice-detail">Subject to approval</span></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="payment" value="Pay on delivery">
+                <span class="choice-box"><span class="choice-title">Pay on delivery</span><span class="choice-detail">Available in select areas</span></span>
+              </label>
+            </div>
+            <div style="margin-top: 19px">
+              <div class="check-row">
+                <input id="terms" name="terms" type="checkbox" required>
+                <label for="terms">I confirm my details are correct and understand this demo does not place a real order.</label>
+              </div>
+            </div>
+          </section>
+        </form>
+
+        <aside class="summary-card" aria-label="Order summary">
+          <div class="summary-top">
+            <p class="summary-label">Your selection</p>
+            <h2>Order summary</h2>
+            <p>Review your phone and estimated total.</p>
+          </div>
+          <div class="summary-content">
+            <div id="result" class="result" role="status" aria-live="polite" hidden></div>
+            <div class="product-preview">
+              <div class="phone-icon" aria-hidden="true">▯</div>
+              <div>
+                <p class="product-name" id="summary-model">EASy One</p>
+                <p class="product-detail" id="summary-options">128 GB · Midnight</p>
+              </div>
+            </div>
+            <div class="summary-lines">
+              <div class="summary-line"><span>Phone (each)</span><span id="unit-price">₦450,000</span></div>
+              <div class="summary-line"><span>Quantity</span><span id="summary-quantity">1</span></div>
+            </div>
+            <div class="total"><span>Estimated total</span><span class="total-amount" id="total">₦450,000</span></div>
+            <section class="calculator" aria-labelledby="calculator-heading">
+              <h3 class="calculator-heading" id="calculator-heading">Deposit &amp; installment estimate</h3>
+              <div class="calculator-controls">
+                <div>
+                  <label for="deposit-percent">Deposit</label>
+                  <select id="deposit-percent" name="depositPercent">
+                    <option value="20">20%</option>
+                    <option value="30" selected>30%</option>
+                    <option value="40">40%</option>
+                    <option value="50">50%</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="installment-months">Pay balance over</label>
+                  <select id="installment-months" name="installmentMonths">
+                    <option value="3">3 months</option>
+                    <option value="6" selected>6 months</option>
+                    <option value="9">9 months</option>
+                    <option value="12">12 months</option>
+                  </select>
+                </div>
+              </div>
+              <div class="calculation-line"><span>Deposit due</span><span id="deposit-amount">₦135,000</span></div>
+              <div class="calculation-line"><span>Remaining balance</span><span id="balance-amount">₦315,000</span></div>
+              <div class="calculation-line monthly"><span>Monthly estimate</span><span id="monthly-amount">₦52,500 × 6</span></div>
+            </section>
+            <p class="tax-note">Estimate only; shipping, taxes, and any fees are not included.</p>
+            <div class="action-buttons">
+              <button class="submit-button" type="submit" form="order-form">Continue to WhatsApp</button>
+              <button class="export-button" id="download-order" type="button">Download order for Drive / Cloud</button>
+            </div>
+            <p class="secure-note">WhatsApp: 09162966330 · Downloads a JSON order copy for you to upload.</p>
+            <div class="notice">Front-end demo only. Nothing is sent or stored until you choose WhatsApp or download a copy. WhatsApp opens with your order details pre-filled for you to review and send. No Google account is connected; the downloaded JSON can be uploaded to Drive or Cloud manually. Connect a secure order service before accepting real customer information.</div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer>BERNEX EASY BUY STORE · Phone orders made simple</footer>
+
+    <script>
+      const form = document.querySelector("#order-form");
+      const model = document.querySelector("#model");
+      const storage = document.querySelector("#storage");
+      const color = document.querySelector("#color");
+      const quantity = document.querySelector("#quantity");
+      const depositPercent = document.querySelector("#deposit-percent");
+      const installmentMonths = document.querySelector("#installment-months");
+      const money = amount => new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+        maximumFractionDigits: 0
+      }).format(amount);
+
+      function updateSummary() {
+        const unitPrice = Number(model.selectedOptions[0].dataset.price)
+          + Number(storage.selectedOptions[0].dataset.price);
+        const count = Number(quantity.value);
+        const total = unitPrice * count;
+        const deposit = Math.round(total * Number(depositPercent.value) / 100);
+        const balance = total - deposit;
+        document.querySelector("#summary-model").textContent = model.value;
+        document.querySelector("#summary-options").textContent = `${storage.value} · ${color.value}`;
+        document.querySelector("#unit-price").textContent = money(unitPrice);
+        document.querySelector("#summary-quantity").textContent = String(count);
+        document.querySelector("#total").textContent = money(total);
+        document.querySelector("#deposit-amount").textContent = money(deposit);
+        document.querySelector("#balance-amount").textContent = money(balance);
+        document.querySelector("#monthly-amount").textContent =
+          `${money(balance / Number(installmentMonths.value))} × ${installmentMonths.value}`;
+        return { unitPrice, total, deposit, balance };
+      }
+
+      [model, storage, color, quantity, depositPercent, installmentMonths].forEach(control => {
+        control.addEventListener("change", updateSummary);
+      });
+
+      function buildOrder() {
+        const data = new FormData(form);
+        const amounts = updateSummary();
+        return {
+          orderDate: new Date().toISOString(),
+          customer: {
+            firstName: data.get("firstName"),
+            lastName: data.get("lastName"),
+            email: data.get("email"),
+            mobile: data.get("phone")
+          },
+          deliveryAddress: {
+            street: data.get("address"),
+            city: data.get("city"),
+            region: data.get("region"),
+            postalCode: data.get("postalCode"),
+            country: data.get("country")
+          },
+          phoneOrder: {
+            model: model.value,
+            storage: storage.value,
+            color: color.value,
+            quantity: Number(quantity.value),
+            unitPriceNaira: amounts.unitPrice,
+            totalNaira: amounts.total
+          },
+          installmentEstimate: {
+            depositPercent: Number(depositPercent.value),
+            depositNaira: amounts.deposit,
+            balanceNaira: amounts.balance,
+            months: Number(installmentMonths.value),
+            monthlyNaira: Math.round(amounts.balance / Number(installmentMonths.value))
+          },
+          paymentPreference: data.get("payment"),
+          status: "Order request — confirm availability and final charges"
+        };
+      }
+
+      function showResult(title, detail) {
+        const result = document.querySelector("#result");
+        result.replaceChildren();
+        const heading = document.createElement("strong");
+        heading.textContent = title;
+        const message = document.createElement("span");
+        message.textContent = detail;
+        result.append(heading, message);
+        result.hidden = false;
+        result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const order = buildOrder();
+        const customer = order.customer;
+        const address = order.deliveryAddress;
+        const phone = order.phoneOrder;
+        const installment = order.installmentEstimate;
+        const message = [
+          "BERNEX EASY BUY STORE — PHONE ORDER",
+          `Customer: ${customer.firstName} ${customer.lastName}`,
+          `Email: ${customer.email}`,
+          `Mobile: ${customer.mobile}`,
+          `Delivery: ${address.street}, ${address.city}, ${address.region} ${address.postalCode}, ${address.country}`,
+          `Phone: ${phone.quantity} × ${phone.model}, ${phone.storage}, ${phone.color}`,
+          `Estimated total: ${money(phone.totalNaira)}`,
+          `Deposit (${installment.depositPercent}%): ${money(installment.depositNaira)}`,
+          `Balance: ${money(installment.balanceNaira)} over ${installment.months} months`,
+          `Estimated monthly installment: ${money(installment.monthlyNaira)}`,
+          `Payment preference: ${order.paymentPreference}`,
+          "",
+          "Please confirm availability, shipping, and final charges. This order request has not been paid."
+        ].join("\n");
+        window.location.href = `https://wa.me/2349162966330?text=${encodeURIComponent(message)}`;
+      });
+
+      document.querySelector("#download-order").addEventListener("click", () => {
+        if (!form.reportValidity()) return;
+        const order = buildOrder();
+        const file = new Blob([JSON.stringify(order, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(file);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `bernex-easy-buy-order-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showResult("Order copy downloaded", "Upload the JSON file to Google Drive or your preferred cloud storage. This page did not send it to a cloud account.");
+      });
+
+      updateSummary();
+    </script>
+  </body>
+</html>
